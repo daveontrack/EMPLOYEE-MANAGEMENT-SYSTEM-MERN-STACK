@@ -1,6 +1,6 @@
 import { useState } from "react";
 import axios from "axios";
-import { useAuth } from "../context/authContext";
+import { useAuth } from "../../context/authContext";
 
 const Settings = () => {
   const { user } = useAuth();

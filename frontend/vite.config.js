@@ -9,4 +9,4 @@ export default defineConfig({
       '/public': 'http://localhost:5000',
     },
   },
-})
+});

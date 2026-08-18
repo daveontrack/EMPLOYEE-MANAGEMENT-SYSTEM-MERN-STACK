@@ -3,6 +3,7 @@ import Login from "./pages/Login";
 import AdminDashboard from "./pages/AdminDashboard";
 import EmployeeDashboardLayout from "./pages/EmployeeDashboard";
 import Unauthorized from "./pages/Unauthorized";
+import ForgotPassword from "./pages/ForgotPassword";
 import PrivateRoutes from "./utils/PrivateRoutes";
 import RoleBaseRoutes from "./utils/RoleBaseRoutes";
 
@@ -17,12 +18,21 @@ import Edit from "./components/employee/Edit";
 import AdminLeaveList from "./components/leave/AdminLeaveList";
 import AdminAttendance from "./components/attendance/AdminAttendance";
 import AdminSalary from "./components/salary/AdminSalaryList";
+import AdminPayslips from "./components/salary/AdminPayslips";
+import AdminAuditLogs from "./components/auditLog/AdminAuditLogs";
+import AdminAnnouncements from "./components/announcement/AdminAnnouncements";
+import AdminDocuments from "./components/document/AdminDocuments";
+import AdminGoals from "./components/goal/AdminGoals";
 import Settings from "./components/settings/Settings";
 
 import EmployeeProfile from "./pages/EmployeeProfile";
 import EmployeeAttendance from "./components/attendance/EmployeeAttendance";
 import EmployeeLeaveList from "./components/leave/EmployeeLeaveList";
 import ApplyLeave from "./components/leave/ApplyLeave";
+import EmployeePayslips from "./components/salary/EmployeePayslips";
+import EmployeeAnnouncements from "./components/announcement/EmployeeAnnouncements";
+import EmployeeDocuments from "./components/document/EmployeeDocuments";
+import EmployeeGoals from "./components/goal/EmployeeGoals";
 import SalaryView from "./pages/SalaryView";
 
 function App() {
@@ -32,13 +42,14 @@ function App() {
         <Route path="/" element={<Navigate to="/admin-dashboard" />} />
         <Route path="/login" element={<Login />} />
         <Route path="/unauthorized" element={<Unauthorized />} />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
 
         {/* Admin Routes */}
         <Route
           path="/admin-dashboard"
           element={
             <PrivateRoutes>
-              <RoleBaseRoutes requiredRole={["admin"]}>
+              <RoleBaseRoutes requiredRole={["admin", "hr"]}>
                 <AdminDashboard />
               </RoleBaseRoutes>
             </PrivateRoutes>
@@ -55,6 +66,11 @@ function App() {
           <Route path="leaves" element={<AdminLeaveList />} />
           <Route path="attendance" element={<AdminAttendance />} />
           <Route path="salary" element={<AdminSalary />} />
+          <Route path="payslips" element={<AdminPayslips />} />
+          <Route path="announcements" element={<AdminAnnouncements />} />
+          <Route path="documents" element={<AdminDocuments />} />
+          <Route path="goals" element={<AdminGoals />} />
+          <Route path="audit-logs" element={<AdminAuditLogs />} />
           <Route path="settings" element={<Settings />} />
         </Route>
 
@@ -75,6 +91,10 @@ function App() {
           <Route path="leaves" element={<EmployeeLeaveList />} />
           <Route path="apply-leave" element={<ApplyLeave />} />
           <Route path="salary" element={<SalaryView />} />
+          <Route path="payslips" element={<EmployeePayslips />} />
+          <Route path="announcements" element={<EmployeeAnnouncements />} />
+          <Route path="documents" element={<EmployeeDocuments />} />
+          <Route path="goals" element={<EmployeeGoals />} />
           <Route path="settings" element={<Settings />} />
         </Route>
       </Routes>

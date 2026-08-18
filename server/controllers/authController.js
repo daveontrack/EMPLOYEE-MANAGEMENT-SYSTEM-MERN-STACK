@@ -27,6 +27,7 @@ const login = async (req, res) => {
       user: { _id: user._id, name: user.name, role: user.role },
     });
   } catch (error) {
+    console.error("Login error:", error);
     res.status(500).json({ success: false, error: "Server error" });
   }
 };

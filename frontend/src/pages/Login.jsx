@@ -18,7 +18,7 @@ const Login = () => {
       if (response.data.success) {
         login(response.data.user);
         localStorage.setItem("token", response.data.token);
-        if (response.data.user.role === "admin") {
+        if (response.data.user.role === "admin" || response.data.user.role === "hr") {
           navigate("/admin-dashboard");
         } else {
           navigate("/employee-dashboard");

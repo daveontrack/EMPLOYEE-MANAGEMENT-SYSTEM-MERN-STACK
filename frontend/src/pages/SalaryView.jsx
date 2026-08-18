@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
-import { useAuth } from "../../context/authContext";
+import { useAuth } from "../context/authContext";
 
 const SalaryView = () => {
   const { user } = useAuth();
